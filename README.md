@@ -21,6 +21,16 @@ The v6 schema follows the [stable changelog](https://getkirby.com/releases/6/cha
 
 ## Install
 
+### Composer
+
+Starting with `v6.0.1`, add the [Composer package](https://packagist.org/packages/bnomei/kirby-schema) to a Kirby 6 project as a development dependency:
+
+```sh
+composer require --dev 'bnomei/kirby-schema:^6.0'
+```
+
+With Composer's default vendor directory, point your editor or linter at `vendor/bnomei/kirby-schema/kirby6-blueprints.schema.json`. This is a data-only Composer library. It does not install a Kirby plugin or a linter, and Composer skips it when installing with `--no-dev` unless another production dependency requires it.
+
 ### Schemastore (not yet)
 
 Ideally, this repo's schema would be available from the [Schemastore](https://www.schemastore.org/json/), and there would be almost zero configuration in most IDEs. But that is something the Kirby CMS team should eventually do, not me.
@@ -95,11 +105,7 @@ fields:
 
 ## Known Limitations
 
-The schema checks the shape of field references, not whether a name exists in the current blueprint or collides with a field in another tab. Kirby resolves names, queries, permissions and plugin extensions at runtime.
-
-### Extends - Here be Dragons
-
-The `extends` property on blueprint definitions is an edge case for the schema. The schema is a pattern matcher at heart, and it cannot validate what you are extending from in inspecting referenced files. There is no way that I am aware of to make `extends` play nice. For that reason I decided to have the schema surface an error instead of muting/hiding the inability to validate that part of the blueprint.
+Treat schema diagnostics as guidance for raw YAML. The Kirby 6 schema can check the shape of `extends` and field references, but it cannot tell whether their targets exist or what Kirby will inherit. Custom fields and plugin-provided blueprints may also differ from what the schema expects. A passing check does not guarantee that queries, permissions, or the resulting blueprint will work. Check inherited or plugin-dependent behavior in the running Kirby project and Panel.
 
 ## Validate
 

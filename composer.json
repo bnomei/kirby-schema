@@ -1,0 +1,24 @@
+{
+  "name": "bnomei/kirby-schema",
+  "description": "JSON schemas for editor autocompletion and validation of Kirby CMS blueprint YAML",
+  "homepage": "https://github.com/bnomei/kirby-schema",
+  "keywords": [
+    "kirby",
+    "kirby-cms",
+    "blueprint",
+    "json-schema",
+    "yaml",
+    "autocompletion",
+    "validation"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Bruno Meilick",
+      "email": "b@bnomei.com"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/bnomei/kirby-schema/issues"
+  }
+}
