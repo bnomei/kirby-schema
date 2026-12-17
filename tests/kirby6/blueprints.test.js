@@ -21,6 +21,26 @@ test('a native layout places root fields by name without an IDE hint', () => {
     expect(validate(blog)).toBe(false)
 })
 
+test('accepts 2/4 as a half-width field in a blueprint', () => {
+    const schedule = {
+        fields: {
+            multipleTimeStructure: {
+                type: 'structure',
+                width: '2/4',
+                when: {dayToggle: 'multiple', timeToggle: 'structure'},
+                fields: {
+                    date: {type: 'date', display: 'DD.MM.YYYY', width: '1/3'},
+                    fromTime: {type: 'time', width: '1/3'},
+                    toTime: {type: 'time', width: '1/3'},
+                },
+            },
+        },
+    }
+    expect(validate(schedule)).toBe(true)
+    schedule.fields.multipleTimeStructure.width = '2/0'
+    expect(validate(schedule)).toBe(false)
+})
+
 test('the same legacy type is a list under sections and a picker under fields', () => {
     const page = {
         blueprint: 'page',

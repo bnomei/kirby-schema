@@ -50,8 +50,14 @@ describe('Kirby 6 field props', () => {
         ['stats', {size: 'tiny', width: '1/2', reports: ['page.viewsReport', {label: 'Views', value: 5}]}],
     ])('accepts %s with %j', (type, props) => expect(field(type, props)).toBe(true))
 
+    test.each([1, 2, 3, 4, 6, 12])('accepts every grid width with denominator %i', (denominator) => {
+        const widths = Array.from({length: denominator}, (_, i) => `${i + 1}/${denominator}`)
+        expect(widths.filter((width) => !field('text', {width}))).toEqual([])
+    })
+
     test.each([
         ['text', {preselect: 'all'}], ['textarea', {preselect: true}],
+        ['text', {width: '0/12'}], ['text', {width: '13/12'}],
         ['tags', {search: {display: 'Search categories'}}], ['time', {step: {size: 0.5}}],
         ['date', {times: false}], ['checkboxes', {max: 1.5}], ['text', {validate: false}],
         ['entries', {field: 'structure'}], ['entries', {field: {placeholder: 'No type'}}],
